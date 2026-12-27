@@ -122,12 +122,12 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#c9a8e0;flex:0 0 auto}
 </nav>
 
 
-<div class="foot">Ver.1.0.0<button id="changelogBtn" type="button">更新履歴</button></div>
+<div class="foot">Ver.1.0.1<button id="changelogBtn" type="button">更新履歴</button></div>
 <div class="sheet" id="changelogSheet"><div class="inner">
 <h2>更新履歴</h2><div id="changelogList"></div>
 </div></div>
 <script>
-const CHANGELOG=[{"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
+const CHANGELOG=[{"v": "Ver.1.0.1", "d": "2026-12-27", "t": "マイページの書き出しを共有／ダウンロード／コピーの多段に、読み込みに貼り付け入力を追加（スマホ対策）"}, {"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
 (function(){
  const sheet=document.getElementById("changelogSheet");
  document.getElementById("changelogList").innerHTML=CHANGELOG.map(e=>
@@ -140,6 +140,121 @@ const CHANGELOG=[{"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公�
 </div>
 
 <script>
+// 書き出し/読み込みの共通フォールバック（全ページ共通・単一ソース）
+// スマホのアプリ内ブラウザでは Blob ダウンロードやファイル選択が効かないことがあるため、
+// 書き出し: Web Share API（ファイル共有）→ ダウンロード → テキスト表示してコピー、の多段。
+// 読み込み: ファイル選択に加えて JSON 貼り付け入力を用意する。
+window.ShareIO = (function () {
+  var overlay = null;
+  function close() { if (overlay) { overlay.remove(); overlay = null; } }
+  function btn(label, primary) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.style.cssText = "flex:1 1 auto;padding:12px 10px;border-radius:999px;font-size:14px;" +
+      "font-weight:700;cursor:pointer;font-family:inherit;border:1.5px solid " +
+      (primary ? "#e4572e" : "#d5cfbf") + ";background:" +
+      (primary ? "#e4572e" : "#fff") + ";color:" + (primary ? "#fff" : "#1b1e28");
+    return b;
+  }
+  function dialog(title, hint) {
+    close();
+    overlay = document.createElement("div");
+    overlay.id = "shareioOverlay";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:200;background:rgba(27,30,40,.45);" +
+      "display:flex;align-items:flex-end;justify-content:center";
+    var box = document.createElement("div");
+    box.style.cssText = "background:#faf7f0;color:#1b1e28;width:100%;max-width:640px;" +
+      "border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));" +
+      "box-shadow:0 -6px 30px rgba(0,0,0,.25);font-family:inherit";
+    var h = document.createElement("div");
+    h.textContent = title;
+    h.style.cssText = "font-size:17px;font-weight:700;margin:0 0 4px";
+    var p = document.createElement("div");
+    p.textContent = hint;
+    p.style.cssText = "font-size:13px;color:#6d675a;line-height:1.6;margin:0 0 10px";
+    var ta = document.createElement("textarea");
+    ta.id = "shareioText";
+    ta.style.cssText = "width:100%;height:150px;box-sizing:border-box;border:1.5px solid #d5cfbf;" +
+      "border-radius:12px;padding:10px;font-size:12px;font-family:monospace;background:#fff;color:#1b1e28";
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:12px";
+    box.appendChild(h); box.appendChild(p); box.appendChild(ta); box.appendChild(row);
+    overlay.appendChild(box);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    document.body.appendChild(overlay);
+    return { ta: ta, row: row };
+  }
+  function download(filename, text) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function copyText(ta, done) {
+    function fallback() {
+      ta.focus(); ta.select();
+      try { document.execCommand("copy"); done(true); }
+      catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+  function showExport(filename, text) {
+    var file = null;
+    try { file = new File([text], filename, { type: "application/json" }); } catch (e) {}
+    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: filename }).catch(function (err) {
+        if (err && err.name === "AbortError") return; // ユーザーがキャンセル
+        exportDialog(filename, text);
+      });
+      return;
+    }
+    exportDialog(filename, text);
+  }
+  function exportDialog(filename, text) {
+    var d = dialog("記録を書き出し",
+      "ダウンロードできない環境では「コピー」してメモアプリ等に貼って保存してね。読み込むときは貼り付けで戻せるよ。");
+    d.ta.value = text; d.ta.readOnly = true;
+    var dl = btn("ダウンロード", true);
+    dl.onclick = function () { download(filename, text); };
+    var cp = btn("コピー", false);
+    cp.onclick = function () {
+      copyText(d.ta, function (ok) { cp.textContent = ok ? "コピーした！" : "長押しでコピーしてね"; });
+    };
+    var cl = btn("閉じる", false);
+    cl.onclick = close;
+    d.row.appendChild(dl); d.row.appendChild(cp); d.row.appendChild(cl);
+  }
+  function showImport(onText) {
+    var d = dialog("記録を読み込み",
+      "書き出したJSONを貼り付けて「読み込む」を押してね。ファイルからも選べるよ。");
+    d.ta.placeholder = "ここにJSONを貼り付け";
+    var fileInput = document.createElement("input");
+    fileInput.type = "file"; fileInput.accept = ".json,application/json";
+    fileInput.style.display = "none";
+    fileInput.onchange = function () {
+      var f = fileInput.files[0]; fileInput.value = "";
+      if (!f) return;
+      f.text().then(function (text) { close(); onText(text); });
+    };
+    var fb = btn("ファイルから選ぶ", false);
+    fb.onclick = function () { fileInput.click(); };
+    var go = btn("読み込む", true);
+    go.onclick = function () {
+      var text = d.ta.value.trim();
+      if (!text) { d.ta.focus(); return; }
+      close(); onText(text);
+    };
+    var cl = btn("閉じる", false);
+    cl.onclick = close;
+    d.row.appendChild(fb); d.row.appendChild(go); d.row.appendChild(cl);
+    d.row.appendChild(fileInput);
+  }
+  return { showExport: showExport, showImport: showImport, close: close };
+})();
+
 (function(){
 "use strict";
 const LS_TASKS="link-hub-tasks-v1", LS_CAL="link-hub-calendar-v1";
@@ -283,31 +398,21 @@ $("calInput").addEventListener("keydown",e=>{if(e.key==="Enter")addCal();});
 
 // ---- 書き出し / 読み込み ----
 $("exportBtn").onclick=()=>{
-  const data={app:"link-hub",format:"link-hub-export-v1",version:"Ver.1.0.0",
+  const data={app:"link-hub",format:"link-hub-export-v1",version:"Ver.1.0.1",
     exportedAt:new Date().toISOString(),tasks,calendar:cal};
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
-  a.download="mypage-tasks-calendar.json";a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  ShareIO.showExport("mypage-tasks-calendar.json",JSON.stringify(data,null,2));
 };
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").onchange=e=>{
-  const f=e.target.files[0]; if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>{
+$("importBtn").onclick=()=>ShareIO.showImport(text=>{
     try{
-      const data=JSON.parse(r.result);
+      const data=JSON.parse(text);
       if(!data||data.format!=="link-hub-export-v1")throw new Error("format");
       if(!confirm("タスク"+(data.tasks||[]).length+"件・予定"+(data.calendar||[]).length+"件を読み込みます。いまの内容は置き換わります。よろしいですか？"))return;
       tasks=Array.isArray(data.tasks)?data.tasks.filter(t=>t&&typeof t.text==="string"):[];
       cal=Array.isArray(data.calendar)?data.calendar.filter(c=>c&&c.date&&c.name):[];
       saveTasks();saveCal();renderTasks();renderCal();renderCount();
       alert("読み込みました");
-    }catch(err){alert("読み込めませんでした。書き出したファイルを選んでください。");}
-    e.target.value="";
-  };
-  r.readAsText(f);
-};
+    }catch(err){alert("読み込めませんでした。書き出したJSONを貼り付けてください。");}
+});
 
 renderCount();renderSummary();renderTasks();renderCal();
 })();
