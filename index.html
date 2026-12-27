@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勉強ループ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+ background:linear-gradient(180deg,#fdf3f7 0%,#f3f0fd 55%,#eef7f4 100%);
+ color:#4a4453;min-height:100vh;padding:28px 16px 40px}
+.wrap{max-width:440px;margin:0 auto}
+.head{text-align:center;margin-bottom:22px}
+.avatar{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;
+ background:linear-gradient(135deg,#f9c6d8,#c9c2f2 60%,#b5e3d4);
+ display:flex;align-items:center;justify-content:center;font-size:40px;
+ box-shadow:0 4px 14px rgba(180,150,200,.35);border:3px solid #fff}
+h1{font-size:24px;letter-spacing:.08em;color:#5a5268}
+.tagline{margin-top:6px;font-size:13px;color:#8b839c}
+.links{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.link{display:flex;align-items:center;gap:14px;text-decoration:none;color:#4a4453;
+ border-radius:18px;padding:16px 18px;min-height:68px;border:2px solid #fff;
+ box-shadow:0 3px 10px rgba(160,140,190,.18);transition:transform .12s,box-shadow .12s}
+.link:active{transform:scale(.98)}
+.link .ic{font-size:26px;width:44px;height:44px;flex:0 0 44px;border-radius:14px;
+ background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center}
+.link .nm{font-size:17px;font-weight:700}
+.link .ds{font-size:12px;color:#7d7590;margin-top:2px}
+.link .arw{margin-left:auto;color:#b3aac4;font-size:18px}
+.c-pink{background:#fde4ec}.c-lav{background:#e9e4fb}.c-mint{background:#ddf3e9}
+.c-sky{background:#e0eefb}.c-peach{background:#fdeadd}
+.card{background:rgba(255,255,255,.78);border:2px solid #fff;border-radius:18px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:0 3px 10px rgba(160,140,190,.15)}
+.card h2{font-size:14px;color:#8b839c;letter-spacing:.1em;margin-bottom:10px}
+.count{text-align:center}
+.count .big{font-size:34px;font-weight:800;color:#5a5268}
+.count .big b{color:#e08bb0;font-size:44px}
+.count .sub{font-size:13px;color:#8b839c;margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f7f3fc;border-radius:14px;padding:10px 12px;text-align:center}
+.stat .v{font-size:20px;font-weight:800;color:#5a5268}
+.stat .l{font-size:11px;color:#8b839c;margin-top:2px}
+.bar{height:8px;background:#efe9f7;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f2a9c4,#b7a8e8);border-radius:99px}
+.empty{font-size:13px;color:#8b839c;text-align:center;padding:6px 0}
+.row{display:flex;gap:8px;margin-top:10px}
+input[type=text],input[type=date]{flex:1;min-width:0;border:2px solid #e7def5;border-radius:12px;
+ padding:10px 12px;font-size:14px;background:#fff;color:#4a4453;font-family:inherit}
+input[type=date]{flex:0 0 150px}
+button{border:none;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;
+ background:#cdbcf0;color:#fff;cursor:pointer;font-family:inherit}
+button.sub{background:#efe9f7;color:#7d7590}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed #e9e1f5;font-size:14px}
+li:last-child{border-bottom:none}
+li .tx{flex:1;word-break:break-all}
+li.done .tx{text-decoration:line-through;color:#b3aac4}
+li .dt{font-size:12px;color:#8b839c;flex:0 0 auto}
+li .del{background:none;color:#cbb8d8;padding:4px 8px;font-size:16px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#c9a8e0;flex:0 0 auto}
+.foot{text-align:center;margin-top:26px;font-size:12px;color:#a99fc0}
+.foot button{background:none;color:#a99fc0;font-weight:400;padding:4px 8px;text-decoration:underline}
+.sheet{display:none;position:fixed;inset:0;background:rgba(90,80,110,.35);z-index:10}
+.sheet.open{display:block}
+.sheet .inner{position:absolute;left:0;right:0;bottom:0;max-height:75vh;overflow:auto;
+ background:#fff;border-radius:22px 22px 0 0;padding:20px 22px 30px;max-width:560px;margin:0 auto}
+.sheet h2{font-size:16px;margin-bottom:12px;color:#5a5268}
+.sheet .ent{padding:10px 0;border-bottom:1px dashed #e9e1f5;font-size:13px}
+.sheet .ent b{color:#b07cc6}
+.sheet .ent .d{color:#a99fc0;margin-left:8px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+<div class="avatar">🔁</div>
+<h1>勉強ループ</h1>
+<div class="tagline">単語と世界史を、毎日少しずつ。</div>
+</div>
+<nav class="links">
+<a class="link c-pink" href="https://nzuod.github.io/vocab-loop/en.html"><span class="ic">🔤</span><span><span class="nm">英語</span><div class="ds">英単語1472＋熟語106</div></span><span class="arw">›</span></a>
+<a class="link c-lav" href="https://nzuod.github.io/vocab-loop/kobun.html"><span class="ic">📜</span><span><span class="nm">古文</span><div class="ds">古文単語330</div></span><span class="arw">›</span></a>
+<a class="link c-mint" href="https://nzuod.github.io/history-timeline/quiz.html"><span class="ic">🌍</span><span><span class="nm">世界史</span><div class="ds">一問一答</div></span><span class="arw">›</span></a>
+<a class="link c-sky" href="https://nzuod.github.io/history-timeline/"><span class="ic">🗺️</span><span><span class="nm">年表</span><div class="ds">世界史年表2655件</div></span><span class="arw">›</span></a>
+<a class="link c-peach" href="https://nzuod.github.io/marksheet/"><span class="ic">🎯</span><span><span class="nm">めじるし</span><div class="ds">模試採点</div></span><span class="arw">›</span></a>
+</nav>
+
+
+<div class="foot">Ver.1.0.0<button id="changelogBtn" type="button">更新履歴</button></div>
+<div class="sheet" id="changelogSheet"><div class="inner">
+<h2>更新履歴</h2><div id="changelogList"></div>
+</div></div>
+<script>
+const CHANGELOG=[{"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
+(function(){
+ const sheet=document.getElementById("changelogSheet");
+ document.getElementById("changelogList").innerHTML=CHANGELOG.map(e=>
+  '<div class="ent"><b>'+e.v+'</b><span class="d">'+e.d+'</span><div>'+e.t+'</div></div>').join("");
+ document.getElementById("changelogBtn").onclick=()=>sheet.classList.add("open");
+ sheet.onclick=e=>{if(e.target===sheet)sheet.classList.remove("open");};
+})();
+</script>
+
+</div>
+
+</body>
+</html>
