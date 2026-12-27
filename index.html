@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>勉強ループ</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -87,12 +88,12 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#c9a8e0;flex:0 0 auto}
 </nav>
 
 
-<div class="foot">Ver.1.0.1<button id="changelogBtn" type="button">更新履歴</button></div>
+<div class="foot">Ver.1.0.2<button id="changelogBtn" type="button">更新履歴</button></div>
 <div class="sheet" id="changelogSheet"><div class="inner">
 <h2>更新履歴</h2><div id="changelogList"></div>
 </div></div>
 <script>
-const CHANGELOG=[{"v": "Ver.1.0.1", "d": "2026-12-27", "t": "マイページの書き出しを共有／ダウンロード／コピーの多段に、読み込みに貼り付け入力を追加（スマホ対策）"}, {"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
+const CHANGELOG=[{"v": "Ver.1.0.2", "d": "2026-12-28", "t": "マイページのURLを推測しにくい名前に変更し、検索避けを追加"}, {"v": "Ver.1.0.1", "d": "2026-12-27", "t": "マイページの書き出しを共有／ダウンロード／コピーの多段に、読み込みに貼り付け入力を追加（スマホ対策）"}, {"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
 (function(){
  const sheet=document.getElementById("changelogSheet");
  document.getElementById("changelogList").innerHTML=CHANGELOG.map(e=>
