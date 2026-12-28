@@ -37,7 +37,7 @@ h1{font-size:24px;letter-spacing:.08em;color:#5a5268}
 .link .ds{font-size:12px;color:#7d7590;margin-top:2px}
 .link .arw{margin-left:auto;color:#b3aac4;font-size:18px}
 .c-pink{background:#fde4ec}.c-lav{background:#e9e4fb}.c-mint{background:#ddf3e9}
-.c-sky{background:#e0eefb}.c-peach{background:#fdeadd}
+.c-sky{background:#e0eefb}.c-peach{background:#fdeadd}.c-lemon{background:#fdf6d8}
 .card{background:rgba(255,255,255,.78);border:2px solid #fff;border-radius:18px;
  padding:16px 18px;margin-bottom:14px;box-shadow:0 3px 10px rgba(160,140,190,.15)}
 .card h2{font-size:14px;color:#8b839c;letter-spacing:.1em;margin-bottom:10px}
@@ -126,17 +126,19 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#c9a8e0;flex:0 0 auto}
 <a class="link c-pink" href="https://nzuod.github.io/vocab-loop/en.html"><span class="ic">🔤</span><span><span class="nm">英語</span><div class="ds">英単語1472＋熟語106</div></span><span class="arw">›</span></a>
 <a class="link c-lav" href="https://nzuod.github.io/vocab-loop/kobun.html"><span class="ic">📜</span><span><span class="nm">古文</span><div class="ds">古文単語330</div></span><span class="arw">›</span></a>
 <a class="link c-mint" href="https://nzuod.github.io/history-timeline/quiz.html"><span class="ic">🌍</span><span><span class="nm">世界史</span><div class="ds">一問一答</div></span><span class="arw">›</span></a>
-<a class="link c-sky" href="https://nzuod.github.io/history-timeline/"><span class="ic">🗺️</span><span><span class="nm">年表</span><div class="ds">世界史年表2655件</div></span><span class="arw">›</span></a>
+<a class="link c-lemon" href="https://nzuod.github.io/history-timeline/rekiso.html"><span class="ic">📚</span><span><span class="nm">歴史総合</span><div class="ds">日本と世界の近現代を混ぜて一問一答</div></span><span class="arw">›</span></a>
+<a class="link c-sky" href="https://nzuod.github.io/history-timeline/rekiso-timeline.html"><span class="ic">🧭</span><span><span class="nm">歴史総合の年表</span><div class="ds">歴総の範囲だけの年表（662件）</div></span><span class="arw">›</span></a>
+<a class="link c-lav" href="https://nzuod.github.io/history-timeline/"><span class="ic">🗺️</span><span><span class="nm">年表</span><div class="ds">年表2937件（日本・歴総つき）</div></span><span class="arw">›</span></a>
 <a class="link c-peach" href="https://nzuod.github.io/marksheet/"><span class="ic">🎯</span><span><span class="nm">めじるし</span><div class="ds">模試採点</div></span><span class="arw">›</span></a>
 </nav>
 
 
-<div class="foot">Ver.1.0.3<button id="changelogBtn" type="button">更新履歴</button></div>
+<div class="foot">Ver.1.1.0<button id="changelogBtn" type="button">更新履歴</button></div>
 <div class="sheet" id="changelogSheet"><div class="inner">
 <h2>更新履歴</h2><div id="changelogList"></div>
 </div></div>
 <script>
-const CHANGELOG=[{"v": "Ver.1.0.3", "d": "2026-12-28", "t": "ホーム画面ショートカット用アイコンを追加"}, {"v": "Ver.1.0.2", "d": "2026-12-28", "t": "マイページのURLを推測しにくい名前に変更し、検索避けを追加"}, {"v": "Ver.1.0.1", "d": "2026-12-27", "t": "マイページの書き出しを共有／ダウンロード／コピーの多段に、読み込みに貼り付け入力を追加（スマホ対策）"}, {"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
+const CHANGELOG=[{"v": "Ver.1.1.0", "d": "2026-12-28", "t": "歴史総合（一問一答）と歴史総合の年表へのボタンを追加。年表の件数表示を2937件に更新"}, {"v": "Ver.1.0.3", "d": "2026-12-28", "t": "ホーム画面ショートカット用アイコンを追加"}, {"v": "Ver.1.0.2", "d": "2026-12-28", "t": "マイページのURLを推測しにくい名前に変更し、検索避けを追加"}, {"v": "Ver.1.0.1", "d": "2026-12-27", "t": "マイページの書き出しを共有／ダウンロード／コピーの多段に、読み込みに貼り付け入力を追加（スマホ対策）"}, {"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
 (function(){
  const sheet=document.getElementById("changelogSheet");
  document.getElementById("changelogList").innerHTML=CHANGELOG.map(e=>
@@ -345,8 +347,8 @@ function renderSummary(){
       if(marks.includes("learned"))learned++;
       if(marks.includes("weak"))weak++;
     }
-    const pct=Math.round(learned/2655*1000)/10;
-    bars+='<div style="margin-top:12px;font-size:13px">年表 制覇率 <b>'+learned+" / 2655（"+pct+"%）</b>"
+    const pct=Math.round(learned/2937*1000)/10;
+    bars+='<div style="margin-top:12px;font-size:13px">年表 制覇率 <b>'+learned+" / 2937（"+pct+"%）</b>"
       +(weak?' ・ 苦手'+weak+"件":"")
       +'<div class="bar"><i style="width:'+Math.min(100,pct)+'%"></i></div></div>';
   }
@@ -407,7 +409,7 @@ $("calInput").addEventListener("keydown",e=>{if(e.key==="Enter")addCal();});
 
 // ---- 書き出し / 読み込み ----
 $("exportBtn").onclick=()=>{
-  const data={app:"link-hub",format:"link-hub-export-v1",version:"Ver.1.0.3",
+  const data={app:"link-hub",format:"link-hub-export-v1",version:"Ver.1.1.0",
     exportedAt:new Date().toISOString(),tasks,calendar:cal};
   ShareIO.showExport("mypage-tasks-calendar.json",JSON.stringify(data,null,2));
 };
