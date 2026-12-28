@@ -92,18 +92,18 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#c9a8e0;flex:0 0 auto}
 <a class="link c-lav" href="https://nzuod.github.io/vocab-loop/kobun.html"><span class="ic">📜</span><span><span class="nm">古文</span><div class="ds">古文単語330</div></span><span class="arw">›</span></a>
 <a class="link c-mint" href="https://nzuod.github.io/history-timeline/quiz.html"><span class="ic">🌍</span><span><span class="nm">世界史</span><div class="ds">一問一答</div></span><span class="arw">›</span></a>
 <a class="link c-lemon" href="https://nzuod.github.io/history-timeline/rekiso.html"><span class="ic">📚</span><span><span class="nm">歴史総合</span><div class="ds">日本と世界の近現代を混ぜて一問一答</div></span><span class="arw">›</span></a>
-<a class="link c-sky" href="https://nzuod.github.io/history-timeline/rekiso-timeline.html"><span class="ic">🧭</span><span><span class="nm">歴史総合の年表</span><div class="ds">歴総の範囲だけの年表（662件）</div></span><span class="arw">›</span></a>
-<a class="link c-lav" href="https://nzuod.github.io/history-timeline/"><span class="ic">🗺️</span><span><span class="nm">年表</span><div class="ds">年表2937件（日本・歴総つき）</div></span><span class="arw">›</span></a>
+<a class="link c-sky" href="https://nzuod.github.io/history-timeline/rekiso-timeline.html"><span class="ic">🧭</span><span><span class="nm">歴史総合の年表</span><div class="ds">歴総の範囲だけの年表（670件）</div></span><span class="arw">›</span></a>
+<a class="link c-lav" href="https://nzuod.github.io/history-timeline/"><span class="ic">🗺️</span><span><span class="nm">年表</span><div class="ds">年表2938件（日本・歴総つき）</div></span><span class="arw">›</span></a>
 <a class="link c-peach" href="https://nzuod.github.io/marksheet/"><span class="ic">🎯</span><span><span class="nm">めじるし</span><div class="ds">模試採点</div></span><span class="arw">›</span></a>
 </nav>
 
 
-<div class="foot">Ver.1.1.0<button id="changelogBtn" type="button">更新履歴</button></div>
+<div class="foot">Ver.1.1.1<button id="changelogBtn" type="button">更新履歴</button></div>
 <div class="sheet" id="changelogSheet"><div class="inner">
 <h2>更新履歴</h2><div id="changelogList"></div>
 </div></div>
 <script>
-const CHANGELOG=[{"v": "Ver.1.1.0", "d": "2026-12-28", "t": "歴史総合（一問一答）と歴史総合の年表へのボタンを追加。年表の件数表示を2937件に更新"}, {"v": "Ver.1.0.3", "d": "2026-12-28", "t": "ホーム画面ショートカット用アイコンを追加"}, {"v": "Ver.1.0.2", "d": "2026-12-28", "t": "マイページのURLを推測しにくい名前に変更し、検索避けを追加"}, {"v": "Ver.1.0.1", "d": "2026-12-27", "t": "マイページの書き出しを共有／ダウンロード／コピーの多段に、読み込みに貼り付け入力を追加（スマホ対策）"}, {"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
+const CHANGELOG=[{"v": "Ver.1.1.1", "d": "2026-12-28", "t": "年表の件数表示を2938件、歴史総合の年表を670件に更新（盧溝橋事件の追加など）"}, {"v": "Ver.1.1.0", "d": "2026-12-28", "t": "歴史総合（一問一答）と歴史総合の年表へのボタンを追加。年表の件数表示を2937件に更新"}, {"v": "Ver.1.0.3", "d": "2026-12-28", "t": "ホーム画面ショートカット用アイコンを追加"}, {"v": "Ver.1.0.2", "d": "2026-12-28", "t": "マイページのURLを推測しにくい名前に変更し、検索避けを追加"}, {"v": "Ver.1.0.1", "d": "2026-12-27", "t": "マイページの書き出しを共有／ダウンロード／コピーの多段に、読み込みに貼り付け入力を追加（スマホ対策）"}, {"v": "Ver.1.0.0", "d": "2026-12-27", "t": "リンク集を公開。英語・古文・世界史・年表・めじるしへの入口。マイページにカウントダウン・進捗サマリー・タスク・入試カレンダーを追加"}];
 (function(){
  const sheet=document.getElementById("changelogSheet");
  document.getElementById("changelogList").innerHTML=CHANGELOG.map(e=>
